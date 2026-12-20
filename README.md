@@ -11,8 +11,8 @@ Two stages use the same representation:
 
 ## What the model does
 
-| Task | Setup | Result |
-| --- | --- | --- |
+| Task | Setup |
+| --- | --- |
 | Histone ChIP-seq peak classification | 11 marks in GM12878, 1,001-bp windows |
 | TF ChIP-seq peak classification | 69 TFs in GM12878, 101-bp windows | 
 | TF methylation sensitivity | In silico full methylation vs demethylation | 
