@@ -89,7 +89,6 @@ pip install umap-learn                                          # UMAP projectio
 ### Troubleshooting
 
 - **`No matching distribution found` for `nvidia-*` or `triton`:** You are on a platform these packages don't support. Use a Linux x86_64 machine, or remove the `nvidia-*` and `triton` lines and install PyTorch separately from the [PyTorch install page](https://pytorch.org/get-started/locally/) for your platform.
-- **`ModuleNotFoundError: No module named 'modeling_modbert'`:** see "What is not in this repository yet" above.
 - **`ModuleNotFoundError: No module named 'pybedtools'`:** install it from conda-forge as shown above; it is intentionally absent from the pinned pip requirements because it needs the `bedtools` binary.
 
 ## Input data
