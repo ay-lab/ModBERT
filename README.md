@@ -37,11 +37,40 @@ Conventions the scripts assume:
 ## Repository layout
 
 ```
+model/              model definition and config; weights land here (see below)
 preprocessing/   build fine-tuning splits as (L,10) matrices from peak BEDs + VCF + bedMethyl
 finetuning/      fine-tune ModBERT, and train ab initio baselines, on those splits
 zero_shot/       genomic-element embedding analysis and the simulated methylation gradient
+download_weights.sh fetch and verify the pretrained checkpoints from the GitHub release
 requirements.txt pinned environment (CUDA 12 / Linux x86_64)
 ```
+### Pretrained weights
+ 
+The weights are attached to the [latest release](https://github.com/ay-lab/ModBERT/releases):
+ 
+```bash
+./download_weights.sh                # both checkpoints, newest release
+./download_weights.sh v1.0           # both checkpoints, specific release
+./download_weights.sh latest modbert # just the main one
+```
+ 
+The script reads the repository name from your `git remote`, so a fork needs no edits.
+ 
+This fetches `model.safetensors` into `model/` (ModBERT) and `model_no_5mC/` (the ablation pretrained without 5mC), verifies both against the release's `SHA256SUMS`, and copies the shared config and model definition into the second directory. To do it by hand:
+ 
+```bash
+curl -fL -o model/model.safetensors \
+  https://github.com/ay-lab/ModBERT/releases/latest/download/modbert.safetensors
+```
+ 
+Then either directory loads directly:
+ 
+```python
+from transformers import AutoModelForMaskedLM
+model = AutoModelForMaskedLM.from_pretrained("model", trust_remote_code=True)
+```
+ 
+and the same path can be passed to `finetuning/TF_train_test.py --model_name_or_path model/`.
 
 ## Environment Setup
 
